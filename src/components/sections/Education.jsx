@@ -32,7 +32,7 @@ export default function Education() {
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.5 }}
                 className="relative rounded-2xl border border-sky-400/45 bg-white p-6 shadow-card-light sm:p-8 dark:border-sky-400/35 dark:bg-[#0E1526] dark:shadow-card-dark"
               >
@@ -79,7 +79,7 @@ export default function Education() {
                   key={edu.degree}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.08 }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
                   className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card-light dark:border-white/[0.08] dark:bg-[#0E1526] dark:shadow-card-dark"
                 >

@@ -32,15 +32,16 @@ export default function ProjectCard({
       onKeyDown={handleKeyDown}
       onMouseMove={handleSpotlightMove}
       aria-label={`Open details for ${project.title}`}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.985 }}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className={`spotlight-card group flex cursor-pointer overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-left shadow-card-light transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/60 hover:shadow-card-light-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-white/[0.08] dark:bg-[#0E1526] dark:shadow-card-dark dark:hover:border-sky-400/50 dark:hover:shadow-card-dark-hover ${
-        featured
-          ? 'lg:col-span-2 flex-col lg:grid lg:grid-cols-12'
-          : 'flex-col'
-      }`}
+      className={`spotlight-card group flex cursor-pointer overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-left shadow-card-light transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/60 hover:shadow-card-light-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-white/[0.08] dark:bg-[#0E1526] dark:shadow-card-dark dark:hover:border-sky-400/50 dark:hover:shadow-card-dark-hover ${featured
+        ? 'lg:col-span-2 flex-col lg:grid lg:grid-cols-12'
+        : 'flex-col'
+        }`}
     >
       {/* Preview Frame */}
       <div className={featured ? 'lg:col-span-6 flex' : ''}>
@@ -65,9 +66,8 @@ export default function ProjectCard({
         </div>
 
         <h3
-          className={`mt-3 font-display font-bold leading-snug text-slate-900 transition-colors group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-300 ${
-            featured ? 'text-xl sm:text-2xl' : 'text-lg'
-          }`}
+          className={`mt-3 font-display font-bold leading-snug text-slate-900 transition-colors group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-300 ${featured ? 'text-xl sm:text-2xl' : 'text-lg'
+            }`}
         >
           {project.title}
         </h3>

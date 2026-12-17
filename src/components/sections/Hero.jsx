@@ -161,9 +161,10 @@ export default function Hero({ onOpenResume }) {
                   const Icon = stage.icon;
                   const active = idx === activeStageIndex;
                   return (
-                    <button
+                    <motion.button
                       key={stage.step}
                       type="button"
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => setActiveStageIndex(idx)}
                       className={`relative rounded-xl border px-3 py-2 text-left transition-all duration-200 ${
                         active
@@ -178,7 +179,7 @@ export default function Hero({ onOpenResume }) {
                       <p className="mt-1 font-mono text-xs font-semibold text-white">
                         {stage.label}
                       </p>
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -194,7 +195,7 @@ export default function Hero({ onOpenResume }) {
                     className="flex min-w-0 items-center gap-2"
                   >
                     <Terminal className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-                    <code className="truncate font-mono text-[11px] text-slate-200">
+                    <code className="break-words font-mono text-[11px] leading-relaxed text-slate-200 sm:truncate">
                       {activeStage.snippet}
                     </code>
                   </motion.div>
@@ -298,7 +299,7 @@ export default function Hero({ onOpenResume }) {
             transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[350px] sm:max-w-[375px]">
+            <div className="relative w-full max-w-[290px] sm:max-w-[350px] lg:max-w-[375px]">
               {/* Corner Blueprint Bracket Accents */}
               <span
                 aria-hidden="true"

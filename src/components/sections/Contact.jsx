@@ -148,7 +148,7 @@ export default function Contact({ onOpenResume }) {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.5 }}
             className="lg:col-span-5"
           >
@@ -247,7 +247,7 @@ export default function Contact({ onOpenResume }) {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.5, delay: 0.08 }}
             className="lg:col-span-7"
           >

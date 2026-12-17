@@ -104,7 +104,7 @@ export default function Skills({ onSelectProject }) {
                 onMouseMove={handleSpotlightMove}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
                 className={`spotlight-card flex flex-col rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-0.5 ${
                   isPrimaryFocus
@@ -133,9 +133,10 @@ export default function Skills({ onSelectProject }) {
                   {group.skills.map((skill) => {
                     const isSelected = selectedSkill === skill;
                     return (
-                      <button
+                      <motion.button
                         key={skill}
                         type="button"
+                        whileTap={{ scale: 0.94 }}
                         onClick={() => setSelectedSkill(skill)}
                         aria-pressed={isSelected}
                         className={`rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-all duration-150 ${
@@ -145,7 +146,7 @@ export default function Skills({ onSelectProject }) {
                         }`}
                       >
                         {skill}
-                      </button>
+                      </motion.button>
                     );
                   })}
                 </div>

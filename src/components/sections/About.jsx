@@ -51,7 +51,7 @@ export default function About() {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.5 }}
             className="lg:col-span-5 flex flex-col justify-between gap-6"
           >
@@ -110,7 +110,7 @@ export default function About() {
                   onMouseMove={handleSpotlightMove}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.08 }}
                   transition={{ duration: 0.45, delay: idx * 0.07 }}
                   className="spotlight-card flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card-light transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/60 hover:shadow-card-light-hover dark:border-white/[0.08] dark:bg-[#0E1526] dark:shadow-card-dark dark:hover:border-sky-400/45 dark:hover:shadow-card-dark-hover"
                 >

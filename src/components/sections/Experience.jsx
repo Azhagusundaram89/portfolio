@@ -30,7 +30,7 @@ export default function Experience() {
                 key={`${item.company}-${item.role}`}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 className="relative rounded-2xl border border-slate-200/90 bg-[#F7F6F2] p-6 shadow-card-light sm:p-8 dark:border-white/[0.08] dark:bg-[#0E1526] dark:shadow-card-dark"
               >
