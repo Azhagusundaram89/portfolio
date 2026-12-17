@@ -97,7 +97,7 @@ export default function Hero({ onOpenResume }) {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Editorial Identity & Interactive Pipeline Deck */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="min-w-0 lg:col-span-7 space-y-6">
             <motion.div
               variants={fadeUp}
               initial="hidden"
@@ -161,9 +161,10 @@ export default function Hero({ onOpenResume }) {
                   const Icon = stage.icon;
                   const active = idx === activeStageIndex;
                   return (
-                    <button
+                    <motion.button
                       key={stage.step}
                       type="button"
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => setActiveStageIndex(idx)}
                       className={`relative rounded-xl border px-3 py-2 text-left transition-all duration-200 ${
                         active
@@ -178,12 +179,12 @@ export default function Hero({ onOpenResume }) {
                       <p className="mt-1 font-mono text-xs font-semibold text-white">
                         {stage.label}
                       </p>
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
 
-              <div className="mt-3 flex flex-col gap-1.5 rounded-xl border border-white/[0.07] bg-[#05070E] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-3 flex min-w-0 flex-col gap-1.5 overflow-hidden rounded-xl border border-white/[0.07] bg-[#05070E] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeStage.step}
@@ -191,10 +192,10 @@ export default function Hero({ onOpenResume }) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.2 }}
-                    className="flex min-w-0 items-center gap-2"
+                    className="flex min-w-0 flex-1 items-start sm:items-center gap-2"
                   >
-                    <Terminal className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-                    <code className="truncate font-mono text-[11px] text-slate-200">
+                    <Terminal className="mt-0.5 sm:mt-0 h-3.5 w-3.5 shrink-0 text-sky-400" />
+                    <code className="min-w-0 flex-1 break-all font-mono text-[11px] leading-relaxed text-slate-200 sm:truncate sm:break-normal">
                       {activeStage.snippet}
                     </code>
                   </motion.div>
@@ -283,7 +284,7 @@ export default function Hero({ onOpenResume }) {
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 aria-label="Send Email"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-sky-400/50 hover:text-white"
+                className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-sky-400/50 hover:text-white break-all"
               >
                 <Mail className="h-4 w-4 text-teal-400" />
                 {PERSONAL_INFO.email}
@@ -296,9 +297,9 @@ export default function Hero({ onOpenResume }) {
             initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
+            className="min-w-0 lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[350px] sm:max-w-[375px]">
+            <div className="relative w-full max-w-[290px] sm:max-w-[350px] lg:max-w-[375px]">
               {/* Corner Blueprint Bracket Accents */}
               <span
                 aria-hidden="true"

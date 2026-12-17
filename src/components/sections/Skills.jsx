@@ -106,7 +106,7 @@ export default function Skills({ onSelectProject }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className={`spotlight-card flex flex-col rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-0.5 ${
+                className={`spotlight-card flex min-w-0 flex-col rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-0.5 ${
                   isPrimaryFocus
                     ? 'border-sky-400/50 bg-gradient-to-b from-sky-50/70 to-[#F7F6F2] shadow-card-light hover:shadow-card-light-hover dark:border-sky-400/40 dark:bg-gradient-to-b dark:from-sky-500/[0.1] dark:to-[#0E1526] dark:shadow-card-dark dark:hover:shadow-card-dark-hover'
                     : 'border-slate-200/90 bg-[#F7F6F2] shadow-card-light hover:border-sky-400/50 hover:shadow-card-light-hover dark:border-white/[0.08] dark:bg-[#0E1526] dark:shadow-card-dark dark:hover:border-sky-400/45 dark:hover:shadow-card-dark-hover'
@@ -187,7 +187,7 @@ export default function Skills({ onSelectProject }) {
                   key={project.id}
                   type="button"
                   onClick={() => onSelectProject && onSelectProject(project)}
-                  className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2.5 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-sky-500 dark:border-white/10 dark:bg-[#141D33] dark:hover:border-sky-400"
+                  className="group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-2.5 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-sky-500 dark:border-white/10 dark:bg-[#141D33] dark:hover:border-sky-400"
                 >
                   {project.screenshot && (
                     <img

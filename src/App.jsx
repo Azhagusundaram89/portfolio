@@ -20,7 +20,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F7F6F2] text-slate-900 transition-colors duration-300 dark:bg-[#05070E] dark:text-slate-100">
+      <div className="min-h-screen overflow-x-clip bg-[#F7F6F2] text-slate-900 transition-colors duration-300 dark:bg-[#05070E] dark:text-slate-100">
         <Navbar onOpenResume={() => setIsResumeOpen(true)} />
         <main>
           <Hero onOpenResume={() => setIsResumeOpen(true)} />

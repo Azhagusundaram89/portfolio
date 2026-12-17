@@ -53,7 +53,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-5 flex flex-col justify-between gap-6"
+            className="min-w-0 lg:col-span-5 flex flex-col justify-between gap-6"
           >
             <div className="space-y-4">
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300">
@@ -101,7 +101,7 @@ export default function About() {
           </motion.div>
 
           {/* Right 2x2 Spotlight Engineering Pillars */}
-          <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2 sm:grid-rows-2">
+          <div className="min-w-0 lg:col-span-7 grid gap-4 sm:grid-cols-2 sm:grid-rows-2">
             {FOCUS_CARDS.map((item, idx) => {
               const Icon = item.icon;
               return (

@@ -36,7 +36,7 @@ export default function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className={`spotlight-card group flex cursor-pointer overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-left shadow-card-light transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/60 hover:shadow-card-light-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-white/[0.08] dark:bg-[#0E1526] dark:shadow-card-dark dark:hover:border-sky-400/50 dark:hover:shadow-card-dark-hover ${
+      className={`spotlight-card group flex min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-left shadow-card-light transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/60 hover:shadow-card-light-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-white/[0.08] dark:bg-[#0E1526] dark:shadow-card-dark dark:hover:border-sky-400/50 dark:hover:shadow-card-dark-hover ${
         featured
           ? 'lg:col-span-2 flex-col lg:grid lg:grid-cols-12'
           : 'flex-col'

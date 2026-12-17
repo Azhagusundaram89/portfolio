@@ -35,7 +35,7 @@ export default function Projects({ onSelectProject }) {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex flex-wrap gap-2"
+            className="no-scrollbar flex w-full min-w-0 max-w-full gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0"
           >
             {categories.map((category) => {
               const selected = activeCategory === category;
@@ -46,7 +46,7 @@ export default function Projects({ onSelectProject }) {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveCategory(category)}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                  className={`shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${
                     selected
                       ? 'bg-slate-900 text-white shadow-sm dark:bg-sky-500 dark:text-slate-950'
                       : 'border border-slate-200/90 bg-white text-slate-600 shadow-sm hover:border-sky-400/50 hover:text-sky-600 dark:border-white/[0.08] dark:bg-[#0E1526] dark:text-slate-300 dark:hover:border-sky-400/45 dark:hover:text-white'

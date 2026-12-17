@@ -150,7 +150,7 @@ export default function Contact({ onOpenResume }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-5"
+            className="min-w-0 lg:col-span-5"
           >
             <div className="flex h-full flex-col justify-between gap-5 rounded-2xl border border-slate-200/90 bg-[#F7F6F2] p-6 shadow-card-light sm:p-8 dark:border-white/[0.08] dark:bg-[#0E1526] dark:shadow-card-dark">
               <div>
@@ -249,7 +249,7 @@ export default function Contact({ onOpenResume }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
             <form
               onSubmit={handleSubmit}
