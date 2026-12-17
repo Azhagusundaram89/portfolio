@@ -7,7 +7,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="border-t border-slate-200/80 bg-white py-20 text-slate-900 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#0A0F1C] dark:text-slate-100 sm:py-24"
+      className="border-t border-slate-200/80 bg-white py-14 text-slate-900 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#0A0F1C] dark:text-slate-100 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -73,7 +73,7 @@ export default function Experience() {
                   {item.responsibilities.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base"
+                      className="flex items-start gap-3 text-justify text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base"
                     >
                       <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
                       <span>{point}</span>

@@ -96,7 +96,7 @@ export default function ProjectModal({ project, projects = [], onSelect, onClose
                 {project.title}
               </h3>
 
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+              <p className="mt-3 text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
                 {project.description}
               </p>
 

@@ -20,10 +20,14 @@ import { GitHubIcon, LinkedInIcon } from '../ui/SocialIcons';
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
 const hasEmailJsConfig =
   Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY) &&
   !String(EMAILJS_SERVICE_ID).startsWith('your_');
+
+const hasWeb3FormsConfig =
+  Boolean(WEB3FORMS_ACCESS_KEY) && !String(WEB3FORMS_ACCESS_KEY).startsWith('your_');
 
 export default function Contact({ onOpenResume }) {
   const [formState, setFormState] = useState({
@@ -92,6 +96,25 @@ export default function Contact({ onOpenResume }) {
           },
           { publicKey: EMAILJS_PUBLIC_KEY }
         );
+      } else if (hasWeb3FormsConfig) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            name: trimmedName,
+            email: trimmedEmail,
+            subject: `[Portfolio] ${trimmedSubject}`,
+            message: trimmedMessage,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Web3Forms submission failed.');
+        }
       } else {
         const res = await fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
           method: 'POST',
@@ -105,21 +128,36 @@ export default function Contact({ onOpenResume }) {
             _subject: `[Portfolio] ${trimmedSubject}`,
             message: trimmedMessage,
             _template: 'table',
+            _captcha: false,
           }),
         });
 
-        if (!res.ok) {
-          throw new Error('FormSubmit request failed');
+        const data = await res.json().catch(() => ({}));
+        const isActivatedSuccess =
+          res.ok && (data.success === true || data.success === 'true');
+
+        if (!isActivatedSuccess) {
+          const serverMsg = String(data.message || '');
+          if (serverMsg.toLowerCase().includes('activat')) {
+            throw new Error(
+              'First-time setup: Please open azhagusundaram89@gmail.com (check Spam too) and click the "Activate Form" link from FormSubmit, then resend.'
+            );
+          }
+          throw new Error(
+            serverMsg ||
+              'Could not send the message right now. Please try emailing directly at azhagusundaram89@gmail.com.'
+          );
         }
       }
 
       setStatus('success');
       setFeedback('Thank you for reaching out. Your message has been sent successfully.');
       setFormState({ name: '', email: '', subject: '', message: '' });
-    } catch {
+    } catch (err) {
       setStatus('error');
       setFeedback(
-        'Could not send the message right now. Please try emailing directly at azhagusundaram89@gmail.com.'
+        err?.message ||
+          'Could not send the message right now. Please try emailing directly at azhagusundaram89@gmail.com.'
       );
     }
   };
@@ -133,7 +171,7 @@ export default function Contact({ onOpenResume }) {
   return (
     <section
       id="contact"
-      className="border-t border-slate-200/80 bg-white py-20 text-slate-900 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#0A0F1C] dark:text-slate-100 sm:py-24"
+      className="border-t border-slate-200/80 bg-white py-14 text-slate-900 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#0A0F1C] dark:text-slate-100 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -154,22 +192,22 @@ export default function Contact({ onOpenResume }) {
           >
             <div className="flex h-full flex-col justify-between gap-5 rounded-2xl border border-slate-200/90 bg-[#F7F6F2] p-6 shadow-card-light sm:p-8 dark:border-white/[0.08] dark:bg-[#0E1526] dark:shadow-card-dark">
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                <p className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Direct Email
                 </p>
                 <div className="mt-2 flex items-center justify-between gap-2">
                   <a
                     href={`mailto:${PERSONAL_INFO.email}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-indigo-600 dark:text-white dark:hover:text-indigo-400 break-all"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-sky-600 dark:text-white dark:hover:text-sky-400 break-all"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                    <Mail className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
                     {PERSONAL_INFO.email}
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:border-white/[0.08] dark:bg-[#171B2A] dark:text-slate-300"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-sky-400 hover:text-sky-600 dark:border-white/[0.08] dark:bg-[#171B2A] dark:text-slate-300"
                   >
                     {copied ? (
                       <>

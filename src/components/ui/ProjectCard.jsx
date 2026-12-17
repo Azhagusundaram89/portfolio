@@ -72,7 +72,7 @@ export default function ProjectCard({
           {project.title}
         </h3>
 
-        <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="mt-2.5 text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
           {project.description}
         </p>
 

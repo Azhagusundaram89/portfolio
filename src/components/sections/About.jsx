@@ -36,7 +36,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="section-dots-light section-dots-dark bg-[#F7F6F2] py-20 text-slate-900 transition-colors duration-300 dark:bg-[#05070E] dark:text-slate-100 sm:py-24"
+      className="section-dots-light section-dots-dark bg-[#F7F6F2] py-14 text-slate-900 transition-colors duration-300 dark:bg-[#05070E] dark:text-slate-100 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -56,11 +56,11 @@ export default function About() {
             className="min-w-0 lg:col-span-5 flex flex-col justify-between gap-6"
           >
             <div className="space-y-4">
-              <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+              <p className="text-justify text-base leading-relaxed text-slate-700 dark:text-slate-300">
                 {ABOUT_CONTENT.summary}
               </p>
 
-              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              <p className="text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 {ABOUT_CONTENT.mindset}
               </p>
             </div>
@@ -120,7 +120,7 @@ export default function About() {
                   <h3 className="mt-4 font-display text-base font-bold text-slate-900 dark:text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="mt-2 text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     {item.detail}
                   </p>
                 </motion.div>

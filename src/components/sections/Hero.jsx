@@ -77,7 +77,7 @@ export default function Hero({ onOpenResume }) {
   return (
     <section
       id="home"
-      className="relative scroll-mt-0 overflow-hidden bg-[#05070E] text-slate-100 pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
+      className="relative scroll-mt-0 overflow-hidden bg-[#05070E] text-slate-100 pt-20 pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
     >
       {/* Blueprint Coordinate Grid & Animated Ambient Orbs */}
       <div aria-hidden="true" className="hero-grid-pattern pointer-events-none absolute inset-0 opacity-80" />
@@ -97,7 +97,7 @@ export default function Hero({ onOpenResume }) {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Editorial Identity & Interactive Pipeline Deck */}
-          <div className="min-w-0 lg:col-span-7 space-y-6">
+          <div className="min-w-0 lg:col-span-7 space-y-5 sm:space-y-6">
             <motion.div
               variants={fadeUp}
               initial="hidden"
@@ -141,7 +141,7 @@ export default function Hero({ onOpenResume }) {
               initial="hidden"
               animate="visible"
               custom={0.2}
-              className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
+              className="max-w-xl text-justify text-base leading-relaxed text-slate-300 sm:text-lg"
             >
               {PERSONAL_INFO.subheadline}
             </motion.p>
@@ -212,20 +212,20 @@ export default function Hero({ onOpenResume }) {
               initial="hidden"
               animate="visible"
               custom={0.34}
-              className="flex flex-wrap items-center gap-3 pt-1"
+              className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
             >
               <a
                 href="#skills"
-                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5"
+                className="group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 px-3.5 py-3 text-xs sm:px-5 sm:text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5"
               >
-                <Compass className="h-4 w-4" />
-                Start Tech Tour
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <Compass className="h-4 w-4 shrink-0" />
+                <span>Start Tour</span>
+                <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
 
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-slate-100 transition-all duration-200 hover:border-sky-400/60 hover:bg-white/[0.08] hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-3 text-xs sm:px-4 sm:text-sm font-semibold text-slate-100 transition-all duration-200 hover:border-sky-400/60 hover:bg-white/[0.08] hover:-translate-y-0.5"
               >
                 View Projects
               </a>
@@ -233,9 +233,9 @@ export default function Hero({ onOpenResume }) {
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-slate-100 transition-all duration-200 hover:border-sky-400/60 hover:bg-white/[0.08] hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-3 text-xs sm:px-4 sm:text-sm font-semibold text-slate-100 transition-all duration-200 hover:border-sky-400/60 hover:bg-white/[0.08] hover:-translate-y-0.5"
               >
-                <Eye className="h-4 w-4 text-sky-400" />
+                <Eye className="h-4 w-4 shrink-0 text-sky-400" />
                 Preview Resume
               </button>
 
@@ -244,10 +244,10 @@ export default function Hero({ onOpenResume }) {
                 download={PERSONAL_INFO.resumeFileName}
                 aria-label="Download Resume PDF"
                 title="Download Resume PDF"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-3 text-sm font-medium text-slate-300 transition-all duration-200 hover:border-emerald-400/50 hover:text-white hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-3 text-xs sm:text-sm font-medium text-slate-300 transition-all duration-200 hover:border-emerald-400/50 hover:text-white hover:-translate-y-0.5"
               >
-                <Download className="h-4 w-4 text-emerald-400" />
-                <span className="sr-only sm:not-sr-only">PDF</span>
+                <Download className="h-4 w-4 shrink-0 text-emerald-400" />
+                <span>Download PDF</span>
               </a>
             </motion.div>
 
@@ -257,16 +257,16 @@ export default function Hero({ onOpenResume }) {
               initial="hidden"
               animate="visible"
               custom={0.4}
-              className="flex flex-wrap items-center gap-3 text-sm text-slate-400"
+              className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3 text-sm text-slate-400"
             >
               <a
                 href={PERSONAL_INFO.socials.github}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub Profile"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-sky-400/50 hover:text-white"
+                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 sm:py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-sky-400/50 hover:text-white"
               >
-                <GitHubIcon className="h-4 w-4" />
+                <GitHubIcon className="h-4 w-4 shrink-0" />
                 GitHub
               </a>
 
@@ -275,19 +275,21 @@ export default function Hero({ onOpenResume }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn Profile"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-sky-400/50 hover:text-white"
+                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 sm:py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-sky-400/50 hover:text-white"
               >
-                <LinkedInIcon className="h-4 w-4 text-sky-400" />
+                <LinkedInIcon className="h-4 w-4 shrink-0 text-sky-400" />
                 LinkedIn
               </a>
 
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 aria-label="Send Email"
-                className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-sky-400/50 hover:text-white break-all"
+                title={PERSONAL_INFO.email}
+                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 sm:py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-sky-400/50 hover:text-white"
               >
-                <Mail className="h-4 w-4 text-teal-400" />
-                {PERSONAL_INFO.email}
+                <Mail className="h-4 w-4 shrink-0 text-teal-400" />
+                <span className="sm:hidden">Email</span>
+                <span className="hidden sm:inline">{PERSONAL_INFO.email}</span>
               </a>
             </motion.div>
           </div>

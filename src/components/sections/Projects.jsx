@@ -20,7 +20,7 @@ export default function Projects({ onSelectProject }) {
   return (
     <section
       id="projects"
-      className="section-dots-light section-dots-dark border-t border-slate-200/80 bg-[#F7F6F2] py-20 text-slate-900 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#05070E] dark:text-slate-100 sm:py-24"
+      className="section-dots-light section-dots-dark border-t border-slate-200/80 bg-[#F7F6F2] py-14 text-slate-900 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#05070E] dark:text-slate-100 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -46,11 +46,10 @@ export default function Projects({ onSelectProject }) {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveCategory(category)}
-                  className={`shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${
-                    selected
-                      ? 'bg-slate-900 text-white shadow-sm dark:bg-sky-500 dark:text-slate-950'
-                      : 'border border-slate-200/90 bg-white text-slate-600 shadow-sm hover:border-sky-400/50 hover:text-sky-600 dark:border-white/[0.08] dark:bg-[#0E1526] dark:text-slate-300 dark:hover:border-sky-400/45 dark:hover:text-white'
-                  }`}
+                  className={`shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${selected
+                    ? 'bg-slate-900 text-white shadow-sm dark:bg-sky-500 dark:text-slate-950'
+                    : 'border border-slate-200/90 bg-white text-slate-600 shadow-sm hover:border-sky-400/50 hover:text-sky-600 dark:border-white/[0.08] dark:bg-[#0E1526] dark:text-slate-300 dark:hover:border-sky-400/45 dark:hover:text-white'
+                    }`}
                 >
                   {category}
                 </button>

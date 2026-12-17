@@ -76,7 +76,7 @@ export default function Skills({ onSelectProject }) {
   return (
     <section
       id="skills"
-      className="border-t border-slate-200/80 bg-white py-20 text-slate-900 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#0A0F1C] dark:text-slate-100 sm:py-24"
+      className="border-t border-slate-200/80 bg-white py-14 text-slate-900 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#0A0F1C] dark:text-slate-100 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">

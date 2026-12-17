@@ -9,7 +9,7 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="section-dots-light section-dots-dark border-t border-slate-200/80 bg-[#F7F6F2] py-20 text-slate-900 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#05070E] dark:text-slate-100 sm:py-24"
+      className="section-dots-light section-dots-dark border-t border-slate-200/80 bg-[#F7F6F2] py-14 text-slate-900 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#05070E] dark:text-slate-100 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading

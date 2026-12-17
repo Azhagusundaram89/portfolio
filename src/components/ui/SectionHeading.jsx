@@ -25,7 +25,7 @@ export default function SectionHeading({ step, eyebrow, title, subtitle }) {
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+        <p className="mt-3 text-justify text-base leading-relaxed text-slate-600 dark:text-slate-400">
           {subtitle}
         </p>
       )}
